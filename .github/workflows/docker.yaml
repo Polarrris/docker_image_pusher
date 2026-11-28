@@ -1,14 +1,11 @@
-
-    
-  
 name: Docker
 on:
   workflow_dispatch:
   push:
     branches: [main]
   schedule:
-    # 04:17 UTC+8
-    - cron: '17 20 * * *'
+    # Monday 04:17 UTC+8
+    - cron: '17 20 * * 0'
 permissions:
   contents: read
 concurrency:
@@ -129,4 +126,8 @@ jobs:
             else
               failed=$((failed + 1))
               echo "::error::Failed to sync $source ($platform)"
-
+            fi
+            echo "::endgroup::"
+          done
+          printf '## Image sync\n\n- Successful: %s\n- Failed: %s\n' "$succeeded" "$failed" >> "$GITHUB_STEP_SUMMARY"
+          [[ "$failed" -eq 0 ]]
