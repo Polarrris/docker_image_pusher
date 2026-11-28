@@ -8,6 +8,7 @@ jvmilazz0/kavita
 deluan/navidrome
 lscr.io/linuxserver/syncthing
 #ghcr.io/berriai/litellm:main-latest
+
 #pgvector/pgvector:pg16
 #redis:7-alpine
 #postgres:16
